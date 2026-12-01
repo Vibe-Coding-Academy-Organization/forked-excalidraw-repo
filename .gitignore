@@ -29,3 +29,7 @@ meta*.json
 .claude/*
 !.claude/agents/
 !.claude/skills/
+!.claude/settings.json
+
+# Playwright MCP output (videos)
+.playwright-mcp/
