@@ -30,5 +30,3 @@ meta*.json
 !.claude/agents/
 !.claude/skills/
 !.claude/settings.json
-
-.playwright-mcp/
