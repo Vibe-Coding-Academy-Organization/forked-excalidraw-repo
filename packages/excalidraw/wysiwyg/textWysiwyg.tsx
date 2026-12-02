@@ -1234,6 +1234,7 @@ export const textWysiwyg = ({
     editorBox?.style.removeProperty("right");
 
     editable.remove();
+    mathSymbolsBar.remove();
   };
 
   const bindBlurEvent = (event?: MouseEvent) => {
@@ -1486,6 +1487,58 @@ export const textWysiwyg = ({
   });
   ownerWindow.addEventListener("beforeunload", handleSubmit);
   editorBox!.appendChild(editable);
+
+  // maths symbols bar: one click inserts the symbol at the caret
+  const mathSymbolsBar = ownerDocument.createElement("div");
+  mathSymbolsBar.className = "math-symbols-bar";
+  Object.assign(mathSymbolsBar.style, {
+    position: "fixed",
+    left: "50%",
+    bottom: "72px",
+    transform: "translateX(-50%)",
+    zIndex: "1000",
+    display: "flex",
+    gap: "4px",
+    padding: "6px",
+    borderRadius: "8px",
+    background: "var(--island-bg-color, #fff)",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.25)",
+  });
+  for (const symbol of ["ε", "δ", "λ", "σ", "√", "∞", "≥", "≤", "∑", "π"]) {
+    const button = ownerDocument.createElement("button");
+    button.type = "button";
+    button.textContent = symbol;
+    button.title = `Insert ${symbol}`;
+    Object.assign(button.style, {
+      minWidth: "36px",
+      height: "36px",
+      fontSize: "20px",
+      cursor: "pointer",
+      border: "1px solid var(--default-border-color, #ccc)",
+      borderRadius: "6px",
+      background: "var(--button-bg, transparent)",
+      color: "var(--text-primary-color, #000)",
+    });
+    button.addEventListener("click", () => {
+      editable.setRangeText(
+        symbol,
+        editable.selectionStart,
+        editable.selectionEnd,
+        "end",
+      );
+      editable.dispatchEvent(new Event("input"));
+      editable.focus({ preventScroll: true });
+    });
+    mathSymbolsBar.appendChild(button);
+  }
+  // keep the text editor focused (a blur would end the edit)
+  mathSymbolsBar.addEventListener("mousedown", (event) =>
+    event.preventDefault(),
+  );
+  mathSymbolsBar.addEventListener("pointerdown", (event) =>
+    event.stopPropagation(),
+  );
+  (excalidrawContainer ?? ownerDocument.body).appendChild(mathSymbolsBar);
 
   return handleSubmit;
 };
