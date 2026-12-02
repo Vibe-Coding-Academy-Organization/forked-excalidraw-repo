@@ -1,0 +1,11 @@
+{
+  "capabilities": ["vision"],
+  "browser": {
+    "contextOptions": {
+      "recordVideo": {
+        "dir": ".playwright-mcp/videos",
+        "size": { "width": 1280, "height": 720 }
+      }
+    }
+  }
+}
